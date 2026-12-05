@@ -1,3 +1,4 @@
+
 const pool = require('../config/db');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
@@ -15,7 +16,7 @@ async function registerUser(userData) {
 
     // Check whether the email is already registered
     const existingUser = await pool.query(
-        'SELECT id FROM users WHERE email = $1',
+        'SELECT user_id FROM users WHERE email = $1',
         [email]
     );
 
@@ -32,7 +33,7 @@ async function registerUser(userData) {
             (full_name, email, password_hash, date_of_birth,
              device_serial, phone, role)
          VALUES ($1, $2, $3, $4, $5, $6, 'rider')
-         RETURNING id, full_name, email, role, phone`,
+         RETURNING user_id, full_name, email, role, phone`,
         [
             fullName,
             email,
@@ -48,7 +49,7 @@ async function registerUser(userData) {
 
 async function loginUser(email, password) {
     const result = await pool.query(
-        `SELECT id, full_name, email, password_hash, role
+        `SELECT user_id, full_name, email, password_hash, role
          FROM users
          WHERE email = $1`,
         [email]
@@ -71,7 +72,7 @@ async function loginUser(email, password) {
 
     const token = jwt.sign(
         {
-            sub: user.id,
+            sub: user.user_id,
             role: user.role,
         },
         process.env.JWT_SECRET,
@@ -83,7 +84,7 @@ async function loginUser(email, password) {
     return {
         token,
         user: {
-            id: user.id,
+            id: user.user_id,
             fullName: user.full_name,
             email: user.email,
             role: user.role,
