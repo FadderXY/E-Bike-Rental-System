@@ -121,4 +121,8 @@ The Postman collection is located in:
 
 `postman/collections/Smart Bike Rental System - Milestone 3 API/`
 
+The collection is also available in Postman Collection v2.1 JSON format:
+
+[Download Smart Bike Rental System - Milestone 3 API](postman/Smart%20Bike%20Rental%20System%20-%20Milestone%203%20API.postman_collection.json)
+
 It contains requests organized by authentication, users, stations, bikes, smart locks, live location, rentals, reports, and administration.
