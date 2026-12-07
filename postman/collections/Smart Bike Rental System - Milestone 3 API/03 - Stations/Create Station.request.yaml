@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/api/stations"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Postman Test Station\",\r
+
+    \  \"latitude\": 30.0300,\r
+
+    \  \"longitude\": 31.5000,\r
+
+    \  \"capacity\": 10,\r
+
+    \  \"zone_id\": 1\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Station created successfully\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });"
+    language: text/javascript
+order: 2000

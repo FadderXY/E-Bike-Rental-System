@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/bikes/{{bikeId}}/unlock"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"qrPayload\": \"INVALID-QR-999\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Invalid QR code is rejected\", function () {\r
+
+      \    pm.response.to.have.status(400);\r
+
+      });"
+    language: text/javascript
+order: 4000

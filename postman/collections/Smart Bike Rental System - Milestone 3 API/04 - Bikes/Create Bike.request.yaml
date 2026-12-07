@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{baseUrl}}/api/bikes"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"bikeCode\": \"POSTMAN-BIKE-001\",\r
+
+    \  \"qrCode\": \"QR-POSTMAN-001\",\r
+
+    \  \"batteryMinutes\": 120,\r
+
+    \  \"latitude\": 30.0300,\r
+
+    \  \"longitude\": 31.5000,\r
+
+    \  \"stationId\": 1\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Bike created or duplicate correctly rejected\", function () {\r
+
+      \    pm.expect([201, 409]).to.include(pm.response.code);\r
+
+      });"
+    language: text/javascript
+order: 2000

@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users/me"
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \  \"fullName\": \"Postman Test Rider\",\r
+
+    \  \"phone\": \"01012345678\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Profile updated successfully\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      \    pm.expect(pm.response.json().data).to.exist;\r
+
+      });"
+    language: text/javascript
+order: 2000

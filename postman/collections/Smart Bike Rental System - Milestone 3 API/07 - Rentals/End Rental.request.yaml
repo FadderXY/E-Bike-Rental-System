@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/rentals/{{rentalId}}/end"
+method: POST
+body:
+  type: json
+  content: "{\r\n  \"stationId\": 1\r\n}"
+order: 1000

@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/bikes/{{bikeId}}/unlock"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"qrPayload\": \"{{qrPayload}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Duplicate unlock is rejected\", function () {\r
+
+      \    pm.response.to.have.status(409);\r
+
+      });"
+    language: text/javascript
+order: 5912

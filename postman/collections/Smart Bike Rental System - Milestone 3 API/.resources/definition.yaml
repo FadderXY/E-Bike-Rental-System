@@ -1,0 +1,35 @@
+$kind: collection
+description: ""
+variables:
+  - key: baseUrl
+    value: ""
+    disabled: false
+    secret: false
+  - key: riderToken
+    secret: true
+  - key: adminToken
+    secret: true
+  - key: bikeId
+    value: ""
+    disabled: false
+    secret: false
+  - key: qrPayload
+    value: ""
+    disabled: false
+    secret: false
+  - key: deviceKey
+    value: ""
+    disabled: false
+    secret: false
+  - key: rentalId
+    value: ""
+    disabled: false
+    secret: false
+  - key: auth_secret_00gc
+    secret: true
+auth:
+  - id: 1fef494d-2e7c-4f93-9496-4314b6af2b57
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: "{{riderToken}}"

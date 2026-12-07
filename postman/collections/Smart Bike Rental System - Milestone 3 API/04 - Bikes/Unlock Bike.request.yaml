@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/api/bikes/{{bikeId}}/unlock"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"qrPayload\": \"{{qrPayload}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Unlock succeeds or active rental is rejected\", function () {\r
+
+      \    pm.expect([201, 409]).to.include(pm.response.code);\r
+
+      });\r
+
+      \r
+
+      const body = pm.response.json();\r
+
+      \r
+
+      if (pm.response.code === 201 && body.data?.rental?.rental_id) {\r
+
+      \    pm.collectionVariables.set(\r
+
+      \        \"rentalId\",\r
+
+      \        String(body.data.rental.rental_id)\r
+
+      \    );\r
+
+      }"
+    language: text/javascript
+order: 3415

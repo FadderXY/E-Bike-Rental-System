@@ -2,7 +2,6 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-const authenticateToken = require('./middleware/auth');
 
 const {
     notFoundHandler,
@@ -10,31 +9,27 @@ const {
 } = require('./middleware/errorHandler');
 
 const authRoutes = require('./routes/authRoutes');
-
+const userRoutes = require('./routes/userRoutes');
+const stationRoutes = require('./routes/stationRoutes');
+const bikeRoutes = require('./routes/bikeRoutes');
+const rentalRoutes = require('./routes/rentalRoutes');
+const reportRoutes = require('./routes/reportRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const app = express();
 
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
-app.get('/api/health', (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: 'Smart Bike Rental API is running.',
-    });
-});
-
+// API routes
 app.use('/api/auth', authRoutes);
-
-// Temporary authentication test route
-app.get('/api/test-auth', authenticateToken, (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: 'Authentication successful',
-        user: req.user,
-    });
-});
-
+app.use('/api/users', userRoutes);
+app.use('/api/stations', stationRoutes);
+app.use('/api/bikes', bikeRoutes);
+app.use('/api/rentals', rentalRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/admin', adminRoutes);
+// Error handling
 app.use(notFoundHandler);
 app.use(errorHandler);
 

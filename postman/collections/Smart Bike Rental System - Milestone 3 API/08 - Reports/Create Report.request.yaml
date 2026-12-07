@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/reports"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"rentalId\": 11,\r
+
+    \  \"category\": \"bike_issue\",\r
+
+    \  \"description\": \"Postman test report: checking the rear brake.\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Report created successfully\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      \    pm.expect(pm.response.json().data).to.exist;\r
+
+      });"
+    language: text/javascript
+order: 1000

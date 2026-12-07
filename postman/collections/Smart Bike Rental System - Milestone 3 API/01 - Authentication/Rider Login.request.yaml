@@ -1,0 +1,45 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"testrider@example.com\",\r
+
+    \  \"password\": \"TestPass123!\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const body = pm.response.json();\r
+
+      \r
+
+      const token =\r
+
+      \    body.token ||\r
+
+      \    body.data?.token ||\r
+
+      \    body.accessToken ||\r
+
+      \    body.data?.accessToken;\r
+
+      \r
+
+      pm.test(\"Login returns a JWT token\", function () {\r
+
+      \    pm.expect(token).to.be.a(\"string\").and.not.empty;\r
+
+      });\r
+
+      \r
+
+      if (token) {\r
+
+      \    pm.collectionVariables.set(\"riderToken\", token);\r
+
+      }"
+    language: text/javascript
+order: 1000

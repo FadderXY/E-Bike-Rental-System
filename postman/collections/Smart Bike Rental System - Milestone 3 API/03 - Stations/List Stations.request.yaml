@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/stations"
+method: GET
+auth:
+  type: inherit
+  credentials:
+    id: 1fef494d-2e7c-4f93-9496-4314b6af2b57
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });"
+    language: text/javascript
+order: 1000

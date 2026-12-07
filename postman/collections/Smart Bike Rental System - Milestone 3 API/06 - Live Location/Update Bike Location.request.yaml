@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/bikes/{{bikeId}}/location"
+method: POST
+headers:
+  x-device-key: "{{deviceKey}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"lat\": 30.0301,\r
+
+    \  \"lng\": 31.5001\r
+
+    }"
+auth:
+  type: noauth
+order: 1000

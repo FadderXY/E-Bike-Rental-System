@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"fullName\": \"Postman Test User\",\r
+
+    \  \"email\": \"postman.test.user@example.com\",\r
+
+    \  \"password\": \"TestPass123!\",\r
+
+    \  \"dateOfBirth\": \"2004-05-15\",\r
+
+    \  \"deviceSerial\": \"POSTMAN-DEVICE-001\",\r
+
+    \  \"phone\": \"01012345678\"\r
+
+    }"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Registration succeeds or duplicate is rejected\", function ()
+      {\r
+
+      \    pm.expect([201, 409]).to.include(pm.response.code);\r
+
+      });"
+    language: text/javascript
+order: 3000
