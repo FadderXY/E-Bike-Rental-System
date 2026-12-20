@@ -4,32 +4,33 @@ variables:
   - key: baseUrl
     value: ""
     disabled: false
-    secret: false
   - key: riderToken
     secret: true
+    disabled: false
   - key: adminToken
-    secret: true
+    value: ""
+    disabled: false
   - key: bikeId
     value: ""
     disabled: false
-    secret: false
   - key: qrPayload
     value: ""
     disabled: false
-    secret: false
   - key: deviceKey
     value: ""
     disabled: false
-    secret: false
   - key: rentalId
     value: ""
     disabled: false
-    secret: false
   - key: auth_secret_00gc
-    secret: true
+    value: ""
+    disabled: false
+  - key: adminPassword
+    value: ""
+    disabled: false
 auth:
-  - id: 1fef494d-2e7c-4f93-9496-4314b6af2b57
+  - id: 500ca9f5-eb9b-45f3-ae91-aba3c95c65ba
     type: bearer
-    name: Bearer Token
+    name: bearer auth
     credentials:
       token: "{{riderToken}}"

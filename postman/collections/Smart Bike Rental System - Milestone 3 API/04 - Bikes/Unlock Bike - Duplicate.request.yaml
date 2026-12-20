@@ -10,10 +10,9 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Duplicate unlock is rejected\", function () {\r
-
-      \    pm.response.to.have.status(409);\r
-
-      });"
+    code: |-
+      pm.test("Duplicate unlock is rejected", function () {
+          pm.response.to.have.status(409);
+      });
     language: text/javascript
-order: 5912
+order: 6000

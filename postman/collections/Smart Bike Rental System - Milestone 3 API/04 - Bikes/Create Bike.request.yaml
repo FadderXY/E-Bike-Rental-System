@@ -24,10 +24,9 @@ auth:
     token: "{{adminToken}}"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Bike created or duplicate correctly rejected\", function () {\r
-
-      \    pm.expect([201, 409]).to.include(pm.response.code);\r
-
-      });"
+    code: |-
+      pm.test("Bike created or duplicate correctly rejected", function () {
+          pm.expect([201, 409]).to.include(pm.response.code);
+      });
     language: text/javascript
 order: 2000

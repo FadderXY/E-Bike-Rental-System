@@ -10,10 +10,9 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Invalid QR code is rejected\", function () {\r
-
-      \    pm.response.to.have.status(400);\r
-
-      });"
+    code: |-
+      pm.test("Invalid QR code is rejected", function () {
+          pm.response.to.have.status(400);
+      });
     language: text/javascript
-order: 4000
+order: 5000
