@@ -1,0 +1,305 @@
+
+:root {
+  /* Smart Bike Rental System - Brand Colors */
+  --color-gold: #B8812A;
+  --color-red: #C8282B;
+  --color-surface: #F7F5F0;
+  --color-ink: #111111;
+
+  /* Supporting Colors */
+  --color-white: #FFFFFF;
+  --color-border: #E5E1D8;
+  --color-muted: #777777;
+  --color-success: #27834A;
+
+  /* Typography */
+  font-family: Inter, system-ui, 'Segoe UI', sans-serif;
+  color: var(--color-ink);
+  background: var(--color-surface);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-surface);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Admin Stations Page */
+
+.admin-stations-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.admin-station-form,
+.admin-station-list {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+}
+
+.admin-station-form h2,
+.admin-station-list h2 {
+  margin-bottom: 20px;
+}
+
+.admin-station-form form {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-station-form input,
+.admin-station-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.admin-station-form button {
+  background: var(--color-gold);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  font-weight: 600;
+}
+
+.admin-station-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .admin-stations-page {
+    padding: 24px 16px;
+  }
+}
+
+/* Admin Bikes */
+.admin-bikes-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.admin-bike-form,
+.admin-bike-list {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+}
+
+.admin-bike-form h2,
+.admin-bike-list h2 {
+  margin-bottom: 20px;
+}
+
+.admin-bike-form form {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-bike-form input,
+.admin-bike-form select,
+.admin-bike-status select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.admin-bike-form button {
+  background: var(--color-gold);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-bike-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-bike-status {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .admin-bikes-page {
+    padding: 24px 16px;
+  }
+}
+
+/* Admin Reports */
+.admin-reports-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.admin-reports-container {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.admin-reports-container > h2 {
+  margin-bottom: 20px;
+}
+
+.admin-reports-list {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-report-card {
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.admin-report-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-report-heading h3 {
+  font-size: 20px;
+}
+
+.admin-report-status {
+  background: #f2eee5;
+  color: var(--color-gold);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-report-card p {
+  margin: 10px 0;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.admin-report-card strong {
+  color: var(--color-ink);
+}
+
+@media (max-width: 600px) {
+  .admin-reports-page {
+    padding: 24px 16px;
+  }
+
+  .admin-report-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* Admin Statistics Dashboard */
+.admin-stats-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.admin-stats-section {
+  margin-bottom: 32px;
+}
+
+.admin-stats-section h2 {
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.admin-stat-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.admin-stat-card p {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.admin-stat-card h3 {
+  color: var(--color-gold);
+  font-size: 32px;
+}
+
+@media (max-width: 600px) {
+  .admin-stats-page {
+    padding: 24px 16px;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

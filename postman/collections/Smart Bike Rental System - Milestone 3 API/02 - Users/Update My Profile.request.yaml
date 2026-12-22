@@ -1,6 +1,17 @@
 $kind: http-request
 url: "{{baseUrl}}/api/users/me"
-method: GET
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "Postman Test Rider",
+      "phone": "01012345678"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{riderToken}}"
 scripts:
   - type: afterResponse
     code: |-

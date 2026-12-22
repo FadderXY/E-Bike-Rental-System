@@ -8,6 +8,7 @@ const {
     errorHandler,
 } = require('./middleware/errorHandler');
 
+const zoneRoutes = require('./routes/zoneRoutes');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const stationRoutes = require('./routes/stationRoutes');
@@ -22,6 +23,7 @@ app.use(cors());
 app.use(express.json());
 
 // API routes
+app.use('/api/zones', zoneRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/stations', stationRoutes);
