@@ -14,12 +14,10 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Report created successfully\", function () {\r
-
-      \    pm.response.to.have.status(201);\r
-
-      \    pm.expect(pm.response.json().data).to.exist;\r
-
-      });"
+    code: |-
+      pm.test("Report created successfully", function () {
+          pm.response.to.have.status(201);
+          pm.expect(pm.response.json().data).to.exist;
+      });
     language: text/javascript
 order: 1000

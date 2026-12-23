@@ -7,10 +7,9 @@ auth:
     token: "{{riderToken}}"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Rider cannot access admin endpoint\", function () {\r
-
-      \    pm.response.to.have.status(403);\r
-
-      });"
+    code: |-
+      pm.test("Rider cannot access admin endpoint", function () {
+          pm.response.to.have.status(403);
+      });
     language: text/javascript
 order: 2000

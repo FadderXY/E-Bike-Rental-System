@@ -5,7 +5,7 @@ body:
   type: json
   content: "{\r
 
-    \  \"name\": \"Postman Test Station\",\r
+    \  \"name\": \"Postman Test Station {{$timestamp}}\",\r
 
     \  \"latitude\": 30.0300,\r
 
@@ -13,19 +13,18 @@ body:
 
     \  \"capacity\": 10,\r
 
-    \  \"zone_id\": 1\r
+    \  \"zoneId\": 1\r
 
-    }"
+    }\r\n"
 auth:
   type: bearer
   credentials:
     token: "{{adminToken}}"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Station created successfully\", function () {\r
-
-      \    pm.response.to.have.status(201);\r
-
-      });"
+    code: |-
+      pm.test("Station created successfully", function () {
+          pm.response.to.have.status(201);
+      });
     language: text/javascript
 order: 2000

@@ -10,28 +10,18 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Unlock succeeds or active rental is rejected\", function () {\r
+    code: |-
+      pm.test("Unlock succeeds or active rental is rejected", function () {
+          pm.expect([201, 409]).to.include(pm.response.code);
+      });
 
-      \    pm.expect([201, 409]).to.include(pm.response.code);\r
+      const body = pm.response.json();
 
-      });\r
-
-      \r
-
-      const body = pm.response.json();\r
-
-      \r
-
-      if (pm.response.code === 201 && body.data?.rental?.rental_id) {\r
-
-      \    pm.collectionVariables.set(\r
-
-      \        \"rentalId\",\r
-
-      \        String(body.data.rental.rental_id)\r
-
-      \    );\r
-
-      }"
+      if (pm.response.code === 201 && body.data?.rental?.rental_id) {
+          pm.collectionVariables.set(
+              "rentalId",
+              String(body.data.rental.rental_id)
+          );
+      }
     language: text/javascript
-order: 3415
+order: 4000

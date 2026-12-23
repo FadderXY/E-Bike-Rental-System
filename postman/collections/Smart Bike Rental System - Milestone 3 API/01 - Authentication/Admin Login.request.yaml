@@ -3,43 +3,28 @@ url: "{{baseUrl}}/api/auth/login"
 method: POST
 body:
   type: json
-  content: "{\r
-
-    \  \"email\": \"testrider@example.com\",\r
-
-    \  \"password\": \"TestPass123!\"\r
-
-    }"
+  content: |-
+    {
+      "email": "admin@example.com",
+      "password": "{{adminPassword}}"
+    }
 scripts:
   - type: afterResponse
-    code: "const body = pm.response.json();\r
+    code: |-
+      const body = pm.response.json();
 
-      \r
+      const token =
+          body.token ||
+          body.data?.token ||
+          body.accessToken ||
+          body.data?.accessToken;
 
-      const token =\r
+      pm.test("Admin login returns a JWT token", function () {
+          pm.expect(token).to.be.a("string").and.not.empty;
+      });
 
-      \    body.token ||\r
-
-      \    body.data?.token ||\r
-
-      \    body.accessToken ||\r
-
-      \    body.data?.accessToken;\r
-
-      \r
-
-      pm.test(\"Admin login returns a JWT token\", function () {\r
-
-      \    pm.expect(token).to.be.a(\"string\").and.not.empty;\r
-
-      });\r
-
-      \r
-
-      if (token) {\r
-
-      \    pm.collectionVariables.set(\"adminToken\", token);\r
-
-      }"
+      if (token) {
+          pm.collectionVariables.set("adminToken", token);
+      }
     language: text/javascript
 order: 2000

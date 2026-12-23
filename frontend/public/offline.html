@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#B8812A">
+  <title>You're Offline | Smart Bike</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F7F5F0;
+      color: #111111;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    main {
+      max-width: 420px;
+    }
+
+    h1 {
+      color: #B8812A;
+      font-size: 32px;
+    }
+
+    p {
+      line-height: 1.6;
+      color: #555555;
+    }
+
+    button {
+      background: #B8812A;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>You're Offline</h1>
+    <p>
+      Your internet connection is unavailable.
+      Please reconnect to continue using Smart Bike Rental System.
+    </p>
+    <button onclick="window.location.reload()">Try Again</button>
+  </main>
+</body>
+</html>
